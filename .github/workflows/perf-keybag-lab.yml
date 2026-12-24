@@ -158,11 +158,14 @@ jobs:
           from pathlib import Path
           path = Path('device/board.toml')
           text = path.read_text()
-          assert text.count('"dpu-ubwc=2"') == 1
+          ubwc_old = text.count('"dpu-ubwc=2"')
+          ubwc_anchor = text.count('"dpu-ubwc=0"')
+          print(f'board tokens: dpu-ubwc=2 occurrences={ubwc_old}, dpu-ubwc=0 existing={ubwc_anchor}')
+          assert ubwc_old == 1
           text = text.replace('"dpu-ubwc=2"', '"dpu-ubwc=0"')
-          anchor = '"gpu-dcvs=1", "gpu-addon=1"'
+          anchor = '"dpu-ubwc=0"'
           assert text.count(anchor) == 1
-          text = text.replace(anchor, '"gpu-dcvs=1", "gpu-dcvs-display-top=1", "gpu-addon=1"')
+          text = text.replace(anchor, '"dpu-ubwc=0", "gpu-dcvs-display-top=1"')
           path.write_text(text)
           print('candidate boot args: dpu-ubwc=0, gpu-dcvs-display-top=1; thermal protection unchanged')
           PY
